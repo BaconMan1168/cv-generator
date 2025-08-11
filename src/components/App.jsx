@@ -6,9 +6,9 @@ import GeneralInfo from "./GeneralInfo";
 
 export default function App() {
   const [resumeData, setResumeData] = useState({
-    generalInfo: {},
-    workExperience: [{}],
-    education: [{}]
+    generalInfo: {}, //Stores general info data
+    workExperience: [{}], //Stores jobs data (multiple)
+    education: [{}] //Stores education data (multiple)
   });
 
   return (
