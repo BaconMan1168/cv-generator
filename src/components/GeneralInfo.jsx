@@ -1,14 +1,20 @@
-import InputField from "./InputField.jsx";
+import FormSection from "./FormSection.jsx"
 
-export default function GeneralInfo(){
+export default function GeneralInfo({ generalInfo, onGeneralInfoChange }) {
+    const generalFields = [
+    { name: "Full Name", type: "text" },
+    { name: "Email", type: "email" },
+    { name: "Phone Number", type: "tel" },
+    { name: "Location", type: "text" },
+    { name: "Professional Summary", type: "textarea" }
+    ];
+
     return (
-        <div>
-            <InputField name="Full Name" type="text" />
-            <InputField name="Email" type="email" />
-            <InputField name="Phone Number" type="tel" />
-            <InputField name="Location" type="text" />
-            <InputField name="Professional Summary" type="textarea" />
-        </div>
-        
-    )
+        <FormSection
+            title="General Information"
+            fields={generalFields}
+            data={generalInfo}
+            onSectionChange={onGeneralInfoChange}
+        />
+    );
 }

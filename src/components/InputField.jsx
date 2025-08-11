@@ -1,12 +1,8 @@
-import { useState } from "react";
 
-export default function InputField({name, type}){
-    const [inputText, setInputText] = useState("");
+
+export default function InputField({name, type, value, onChange}){
     const nameNoSpace = name.replace(" ", "");
 
-    function handleChange(e){
-        setInputText(e.target.value);
-    }
 
     if (type === "textarea"){
         return (
@@ -14,17 +10,17 @@ export default function InputField({name, type}){
                 <div>
                     <label htmlFor={nameNoSpace}>{name + " "}</label>
                 </div>
-                <textarea id={nameNoSpace} value={inputText} onChange={handleChange}></textarea>
+                <textarea id={nameNoSpace} value={value} onChange={e => onChange(e.target.value)}></textarea>
             </div>
         )
     }
-    
+
     return (
         <div key={nameNoSpace}>
             <div>
                 <label htmlFor={nameNoSpace}>{name + " "}</label>
             </div>
-            <input type={type} id={nameNoSpace} value={inputText} onChange={handleChange} />
+            <input type={type} id={nameNoSpace} value={value} onChange={e => onChange(e.target.value)} />
         </div>
     )
 }

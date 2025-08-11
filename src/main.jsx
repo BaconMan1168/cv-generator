@@ -1,12 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import GeneralInfo from './components/GeneralInfo'
+import App from "./components/App.jsx"
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <h1>CV Generator</h1>
-    <GeneralInfo />
+    <App />
   </StrictMode>,
 )
 
