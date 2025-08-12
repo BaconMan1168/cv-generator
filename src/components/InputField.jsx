@@ -1,4 +1,4 @@
-export default function InputField({title, type, value, onChange}){
+export default function InputField({title, type, value, onChange, placeholder}){
     const nameNoSpace = title.replace(" ", "");
 
     if (type === "textarea"){
@@ -17,7 +17,7 @@ export default function InputField({title, type, value, onChange}){
                 <div>
                     <label htmlFor={nameNoSpace}>{title}</label>
                 </div>
-                <input type={type} id={nameNoSpace} value={value} onChange={onChange} />
+                <input type={type} id={nameNoSpace} value={value} onChange={onChange} placeholder={placeholder} />
             </div>
         )
     }
