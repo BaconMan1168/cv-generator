@@ -1,6 +1,6 @@
 import FormSection from "./FormSection.jsx";
 
-export default function GeneralInfo({value, onChange}){
+export default function GeneralInfo({onChange}){
     const generalFields = [
         {title: "Full Name", type: "text", placeholder: "e.g John Smith"},
         {title: "Date of Birth", type: "date", placeholder: ""},
@@ -12,6 +12,6 @@ export default function GeneralInfo({value, onChange}){
     ]
 
     return (
-        <FormSection fields={generalFields} value={value} onChange={onChange} />
+        <FormSection title="General Info" fields={generalFields} onChange={onChange} />
     )
 }
