@@ -9,4 +9,8 @@ export default function GeneralInfo(value, onChange){
         {title: "Location", type:"text", placeholder: "City, Country"},
         {title: "Additional Information", type:"textarea", placeholder: ""}
     ]
+
+    return (
+        <FormSection fields={generalFields} value={value} onChange={onChange} />
+    )
 }
