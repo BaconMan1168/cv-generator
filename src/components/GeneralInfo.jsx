@@ -1,8 +1,9 @@
 import FormSection from "./FormSection.jsx";
 
-export default function GeneralInfo(value, onChange){
+export default function GeneralInfo({value, onChange}){
     const generalFields = [
         {title: "Full Name", type: "text", placeholder: "e.g John Smith"},
+        {title: "Date of Birth", type: "date", placeholder: ""},
         {title: "Email", type:"email", placeholder: "e.g example@email.com"},
         {title: "Phone Number", type:"tel", placeholder: "e.g 12345678"},
         {title: "Citizenship", type:"text", placeholder: "e.g United States"},
