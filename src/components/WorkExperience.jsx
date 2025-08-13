@@ -22,7 +22,7 @@ export default function WorkExperience({jobs, onJobChange}){
 
     return (
         <div>
-            {jobs.map((job, index) => <FormSection title={`Job Experience ${index + 1}`} fields={jobFields} value={job} onChange={data => updateJob(index, data)} />)}
+            {jobs.map((job, index) => <FormSection key={`job-${index}`} title={`Job Experience ${index + 1}`} fields={jobFields} value={job} onChange={data => updateJob(index, data)} />)}
             <div>
                 <button onClick={addJob}>Add Work Experience</button>
             </div>

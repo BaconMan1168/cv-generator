@@ -3,6 +3,7 @@ import { useState } from "react";
 import WorkExperience from "./WorkExperience";
 import Education from "./Education";
 import GeneralInfo from "./GeneralInfo";
+import Skills from "./Skills.jsx"
 
 export default function App() {
   const [resumeData, setResumeData] = useState({
@@ -25,17 +26,26 @@ export default function App() {
 
       <WorkExperience
         jobs={resumeData.workExperience}
-        onJobsChange={(data) =>
+        onJobChange={(data) =>
           setResumeData((prev) => ({ ...prev, workExperience: data }))
         }
       />
 
       <Education
-        education={resumeData.education}
+        degrees={resumeData.education}
         onEducationChange={(data) =>
           setResumeData((prev) => ({ ...prev, education: data }))
         }
       />
+
+      <Skills
+        skillList={resumeData.skills}
+        onSkillChange={data => 
+          setResumeData(prev => ({...prev, skills: data}))
+        }
+      />
+
+      
 
     </div>
   );
