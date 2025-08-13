@@ -8,7 +8,8 @@ export default function App() {
   const [resumeData, setResumeData] = useState({
     generalInfo: {}, //Stores general info data
     workExperience: [{}], //Stores jobs data (multiple)
-    education: [{}] //Stores education data (multiple)
+    education: [{}], //Stores education data (multiple),
+    skills: [{}]
   });
 
   return (

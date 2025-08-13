@@ -1,6 +1,6 @@
 import FormSection from "./FormSection.jsx"
 
-export default function WorkExperience({jobs, onChange}){
+export default function WorkExperience({jobs, onJobChange}){
     const jobFields = [
         {title: "Job Title", type: "text", placeholder: "e.g Junior Developer"},
         {title: "Company Name", type: "text", placeholder: "e.g Apple"},
@@ -13,11 +13,11 @@ export default function WorkExperience({jobs, onChange}){
     function updateJob(index, data){
         const updated = [...jobs];
         updated[index] = data;
-        onChange(data);
+        onJobChange(data);
     }
     
     function addJob(){
-        onChange([...jobs, {}])
+        onJobChange([...jobs, {}])
     }
 
     return (
