@@ -13,7 +13,7 @@ export default function WorkExperience({jobs, onJobChange}){
     function updateJob(index, data){
         const updated = [...jobs];
         updated[index] = data;
-        onJobChange(data);
+        onJobChange(updated);
     }
     
     function addJob(){
@@ -22,7 +22,7 @@ export default function WorkExperience({jobs, onJobChange}){
 
     return (
         <div>
-            {jobs.map((job, index) => <FormSection key={`job-${index}`} title={`Job Experience ${index + 1}`} fields={jobFields} value={job} onChange={data => updateJob(index, data)} />)}
+            {jobs.map((job, index) => <FormSection key={`job-${index}`} title={`Job Experience ${index + 1}`} fields={jobFields} value={job} onChange={newData => updateJob(index, newData)} />)}
             <div>
                 <button onClick={addJob}>Add Work Experience</button>
             </div>

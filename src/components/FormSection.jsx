@@ -9,9 +9,9 @@ export default function FormSection({title, fields, value, onChange}){
     return (
         <div>
             <h2>{title}</h2>
-            {fields.map(q => 
-                <InputField key={q.title} title={q.title} type={q.type} value={value[q.title] || ""} onChange={(val) => handleFieldChange(q.title.replace(/\s+/g, ""), val)} placeholder={q.placeholder} />
-            )}
+            {fields.map(q => {
+                return <InputField key={q.title} title={q.title} type={q.type} value={value[q.title] || ""} onChange={(val) => handleFieldChange(q.title, val)} placeholder={q.placeholder} />
+            })}
         </div>
         
     )
