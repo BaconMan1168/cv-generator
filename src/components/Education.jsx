@@ -23,7 +23,7 @@ export default function Education({degrees, onEducationChange}){
     return (
         <div>
             {degrees.map((degree, index) => (
-               <FormSection title={`Educational Experience ${index}`} fields={educationFields} value={degree} onChange={data => updateDegree(index, data)} /> 
+               <FormSection title={`Educational Experience ${index + 1}`} fields={educationFields} value={degree} onChange={data => updateDegree(index, data)} /> 
             ))}
             <div>
                 <button onClick={addDegree}>Add Educational Experience</button>
