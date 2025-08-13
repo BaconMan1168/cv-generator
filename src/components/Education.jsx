@@ -1,6 +1,6 @@
 import FormSection from "./FormSection.jsx";
 
-export default function Education({value, onChange}){
+export default function Education({degrees, onEducationChange}){
     const educationFields = [
         {title: "Institution Name", type:"text", placeholder:"Brown University"},
         {title: "Degree", type:"text", placeholder:"Bachelor of Science"},
@@ -10,7 +10,25 @@ export default function Education({value, onChange}){
         {title: "Academic Achievements", type:"textarea", placeholder:""}
     ]
 
+    function updateDegree(index, data){
+        const updated = [...degrees];
+        updated[index] = data;
+        onEducationChange(updated); //signal change to parent data
+    }
+
+    function addDegree(){
+        onEducationChange([...degrees, {}])
+    }
+
     return (
-        <FormSection fields={educationFields} value={value} onChange={onChange} />
+        <div>
+            {degrees.map((degree, index) => (
+               <FormSection title={`Educational Experience ${index}`} fields={educationFields} value={degree} onChange={data => updateDegree(index, data)} /> 
+            ))}
+            <div>
+                <button onClick={addDegree}>Add Educational Experience</button>
+            </div>
+        </div>
+        
     )
 }

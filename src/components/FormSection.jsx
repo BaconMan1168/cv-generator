@@ -1,11 +1,8 @@
 import InputField from "./InputField.jsx"
-import { useState } from "react"
 
-export default function FormSection({title, fields, onChange}){
-    const [sectionData, setSectionData] = useState({});
-
+export default function FormSection({title, fields, value, onChange}){
     function handleFieldChange(fieldName, fieldValue){
-        const updatedData = {...sectionData, [fieldName]: fieldValue};
+        const updatedData = {...value, [fieldName]: fieldValue};
         setSectionData(updatedData);
         onChange(updatedData);
     }
@@ -14,7 +11,7 @@ export default function FormSection({title, fields, onChange}){
         <div>
             <h2>{title}</h2>
             {fields.map(q => 
-                <InputField title={q.title} type={q.type} value={sectionData[q.title] || ""} onChange={(val) => handleFieldChange(q.title, val)} placeholder={q.placeholder} />
+                <InputField key={nameNoSpace} title={q.title} type={q.type} value={value[q.title] || ""} onChange={(val) => handleFieldChange(q.title, val)} placeholder={q.placeholder} />
             )}
         </div>
         
