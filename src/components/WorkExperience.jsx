@@ -4,7 +4,6 @@ export default function WorkExperience({jobs, onJobChange}){
     const jobFields = [
         {title: "Job Title", type: "text", placeholder: "e.g Junior Developer"},
         {title: "Company Name", type: "text", placeholder: "e.g Apple"},
-        {title: "Company Location", type: "text", placeholder: "City, Country"},
         {title: "Start Date", type:"date", placeholder:""},
         {title: "End Date", type:"date", placeholder:""},
         {title: "Job Description", type:"textarea", placeholder: ""}
