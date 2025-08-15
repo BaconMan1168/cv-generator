@@ -6,37 +6,48 @@ export default function CVPreview({resumeInfo, onResumeInfoChange}){
 
     let previewSections = [];
     for (let section in resumeInfo){
-        if (resumeInfo[section].isArray()){
-            if (section === "workExperience"){
-                for (let i = 0; i < resumeInfo[section].length; i++){
-                    let sortedObj = Object.fromEntries(
-                        workExperienceSortOrder.map(key => [key, resumeInfo[section][key]])
-                    )
-                    
-                }
+        let resumeSection = resumeInfo[section];
+        if (Array.isArray(resumeSection) && section === "workExperience"){
+            let jobArr = [<h1>Work Experience</h1>];
+
+            for (let i = 0; i < resumeSection.length; i++){
+                const singleJob = (
+                    <div>
+                        <div>
+                            <h2>{resumeSection[i]["Company Name"]}</h2>
+                            <h2>{`${resumeSection[i]["Start Date"]} - ${resumeSection[i]["End Date"]}`}</h2>
+                        </div>
+                        <h2>{resumeSection[i]["Job Title"]}</h2>
+                        <p>{resumeSection[i]["Job Description"]}</p>
+                    </div>
+                )
+
+                jobArr.push(singleJob);
             }
             
+            workExperiencePreview = jobArr;
         }
         else {
-            const generalInfo = resumeInfo[section];
             generalInfoPreview = (
                 <div>
-                    <h1>{generalInfo["Full Name"]}</h1>
+                    <h1>{resumeSection["Full Name"]}</h1>
 
                     <div>
                         <h2>Contact Info</h2>
-                        <p>{generalInfo["Phone Number"]}</p>
-                        <p>{generalInfo["Email"]}</p>
-                        <p>{generalInfo["Location"]}</p>
+                        <p>{resumeSection["Phone Number"]}</p>
+                        <p>{resumeSection["Email"]}</p>
+                        <p>{resumeSection["Location"]}</p>
                     </div>
 
                     <div>
                         <h2>Profile</h2>
-                        <p>{generalInfo["Additional Information"]}</p>
+                        <p>{resumeSection["Additional Information"]}</p>
                     </div>
 
                 </div>
             )
+
+            previewSections.push(generalInfoPreview);
 
 
             
