@@ -2,30 +2,60 @@ export default function CVPreview({resumeInfo, onResumeInfoChange}){
     let generalInfoPreview;
     let educationInfoPreview;
     let workExperiencePreview;
+    let skillsPreview;
 
-
-    let previewSections = [];
     for (let section in resumeInfo){
         let resumeSection = resumeInfo[section];
-        if (Array.isArray(resumeSection) && section === "workExperience"){
-            let jobArr = [<h1>Work Experience</h1>];
+        if (Array.isArray(resumeSection)){
+            if (section === "workExperience"){
+                let jobArr = [<h1>Work Experience</h1>];
 
-            for (let i = 0; i < resumeSection.length; i++){
-                const singleJob = (
-                    <div>
+                for (let i = 0; i < resumeSection.length; i++){
+                    const singleJob = (
                         <div>
-                            <h2>{resumeSection[i]["Company Name"]}</h2>
-                            <h2>{`${resumeSection[i]["Start Date"]} - ${resumeSection[i]["End Date"]}`}</h2>
+                            <div>
+                                <h2>{resumeSection[i]["Company Name"]}</h2>
+                                <h2>{`${resumeSection[i]["Start Date"]} - ${resumeSection[i]["End Date"]}`}</h2>
+                            </div>
+                            <h2>{resumeSection[i]["Job Title"]}</h2>
+                            <p>{resumeSection[i]["Job Description"]}</p>
                         </div>
-                        <h2>{resumeSection[i]["Job Title"]}</h2>
-                        <p>{resumeSection[i]["Job Description"]}</p>
+                    )
+
+                    jobArr.push(singleJob);
+                }
+                
+                workExperiencePreview = jobArr;
+            }
+            else if (section === "education"){
+                let schoolArr = [<h1>Education</h1>];
+
+                for (let i = 0; i < resumeSection.length; i++){
+                    const singleDegree = (
+                        <div>
+                            <div>
+                                <h2>{resumeSection[i]["Institution Name"]}</h2>
+                                <h2>{`${resumeSection[i]["Start Date"]} - ${resumeSection[i]["End Date"]}`}</h2>
+                            </div>
+                            <h2>{`${resumeSection[i]["Field of Study"]}, ${resumeSection[i]["Degree"]}`}</h2>
+                            <p>{resumeSection[i]["Academic Achievements"]}</p>
+                        </div>
+                    )
+
+                    schoolArr.push(singleDegree);
+                }
+
+                educationInfoPreview = schoolArr;
+            }
+            else {
+                let skillArr = resumeSection.map(skill => <li>{skill["Skill Name"]}</li>)
+                skillsPreview = (
+                    <div>
+                        <h1>Skills</h1>
+                        <ul>{skillArr}</ul>
                     </div>
                 )
-
-                jobArr.push(singleJob);
             }
-            
-            workExperiencePreview = jobArr;
         }
         else {
             generalInfoPreview = (
@@ -48,10 +78,9 @@ export default function CVPreview({resumeInfo, onResumeInfoChange}){
             )
 
             previewSections.push(generalInfoPreview);
-
-
-            
         }
         
     }
+
+    
 }
