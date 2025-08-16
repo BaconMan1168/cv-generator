@@ -4,6 +4,7 @@ import WorkExperience from "./WorkExperience";
 import Education from "./Education";
 import GeneralInfo from "./GeneralInfo";
 import Skills from "./Skills.jsx"
+import CVPreview from "./CVPreview.jsx"
 
 export default function App() {
   const [resumeData, setResumeData] = useState({
@@ -43,6 +44,10 @@ export default function App() {
         onSkillChange={data => 
           setResumeData(prev => ({...prev, skills: data}))
         }
+      />
+
+      <CVPreview 
+        resumeInfo={resumeData}
       />
 
       

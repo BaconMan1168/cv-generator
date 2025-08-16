@@ -1,4 +1,4 @@
-export default function CVPreview({resumeInfo, onResumeInfoChange}){
+export default function CVPreview({resumeInfo}){
     let generalInfoPreview;
     let educationInfoPreview;
     let workExperiencePreview;
@@ -14,11 +14,11 @@ export default function CVPreview({resumeInfo, onResumeInfoChange}){
                     const singleJob = (
                         <div>
                             <div>
-                                <h2>{resumeSection[i]["Company Name"]}</h2>
-                                <h2>{`${resumeSection[i]["Start Date"]} - ${resumeSection[i]["End Date"]}`}</h2>
+                                <h2>{resumeSection[i]["Company Name"] || "Apple"}</h2>
+                                <h2>{resumeSection[i]["Start Date"] && resumeSection[i]["End Date"] ? `${resumeSection[i]["Start Date"]} - ${resumeSection[i]["End Date"]}` : `25-12-2024 - 1-1-2025` }</h2>
                             </div>
-                            <h2>{resumeSection[i]["Job Title"]}</h2>
-                            <p>{resumeSection[i]["Job Description"]}</p>
+                            <h2>{resumeSection[i]["Job Title"] || "Senior Developer"}</h2>
+                            <p>{resumeSection[i]["Job Description"] || "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum"}</p>
                         </div>
                     )
 
@@ -34,11 +34,11 @@ export default function CVPreview({resumeInfo, onResumeInfoChange}){
                     const singleDegree = (
                         <div>
                             <div>
-                                <h2>{resumeSection[i]["Institution Name"]}</h2>
-                                <h2>{`${resumeSection[i]["Start Date"]} - ${resumeSection[i]["End Date"]}`}</h2>
+                                <h2>{resumeSection[i]["Institution Name"] || "Stanford University"}</h2>
+                                <h2>{resumeSection[i]["Start Date"] && resumeSection[i]["End Date"] ? `${resumeSection[i]["Start Date"]} - ${resumeSection[i]["End Date"]}` : `25-12-2024 - 1-1-2025` }</h2>
                             </div>
-                            <h2>{`${resumeSection[i]["Field of Study"]}, ${resumeSection[i]["Degree"]}`}</h2>
-                            <p>{resumeSection[i]["Academic Achievements"]}</p>
+                            <h2>{resumeSection[i]["Field of Study"] && resumeSection[i]["Degree"] ? `${resumeSection[i]["Field of Study"]}, ${resumeSection[i]["Degree"]}` : "Data Science, Masters of Science"}</h2>
+                            <p>{resumeSection[i]["Academic Achievements"] || "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum"}  </p>
                         </div>
                     )
 
@@ -60,27 +60,34 @@ export default function CVPreview({resumeInfo, onResumeInfoChange}){
         else {
             generalInfoPreview = (
                 <div>
-                    <h1>{resumeSection["Full Name"]}</h1>
+                    <h1>{resumeSection["Full Name"] || "John Smith"}</h1>
 
                     <div>
                         <h2>Contact Info</h2>
-                        <p>{resumeSection["Phone Number"]}</p>
-                        <p>{resumeSection["Email"]}</p>
-                        <p>{resumeSection["Location"]}</p>
+                        <p>{resumeSection["Phone Number"] || "1234 5678"}</p>
+                        <p>{resumeSection["Email"] || "exampleEmail@email.com"}</p>
+                        <p>{resumeSection["Location"] || "Los Angeles, California"}</p>
                     </div>
 
                     <div>
                         <h2>Profile</h2>
-                        <p>{resumeSection["Additional Information"]}</p>
+                        <p>{resumeSection["Additional Information"] || "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum"}</p>
                     </div>
 
                 </div>
             )
-
-            previewSections.push(generalInfoPreview);
         }
-        
     }
 
-    
+    return (
+        <div>
+            {generalInfoPreview}
+            {educationInfoPreview}
+            {workExperiencePreview}
+            {skillsPreview}
+        </div>
+    )
+
+
+
 }
